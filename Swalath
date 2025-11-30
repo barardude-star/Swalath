@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ml" ⚡>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>9 Balloons — Arabic Phrases</title>
+  <style>
+    :root{
+      --bg: #f7fbff;
+      --balloon: linear-gradient(180deg,#ffefef,#ffd6d6);
+      --balloon2: linear-gradient(180deg,#e7f7ff,#cfefff);
+      --accent: #ff6b6b;
+      --shadow: rgba(0,0,0,0.18);
+      --glass: rgba(255,255,255,0.35);
+      --display-bg: #ffffff;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 10% 10%, #eef7ff, var(--bg) 40%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      box-sizing:border-box;
+    }
+
+    .wrap{
+      width:980px;
+      max-width:95vw;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:24px;
+      align-items:start;
+    }
+
+    /* Left: balloons */
+    .balloons {
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:18px;
+      padding:18px;
+      background: linear-gradient(180deg,#ffffffcc,#ffffffaa);
+      border-radius:18px;
+      box-shadow: 0 8px 30px var(--shadow);
+      padding-bottom:28px;
+    }
+
+    .balloon {
+      --size:120px;
+      width:var(--size);
+      height:var(--size);
+      margin:auto;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:28px;
+      color:white;
+      cursor:pointer;
+      user-select:none;
+      box-shadow: 0 10px 18px rgba(0,0,0,0.12);
+      transform-origin:center;
+      transition: transform 220ms cubic-bezier(.2,.9,.3,1), box-shadow 200ms;
+      position:relative;
+    }
+
+    /* variety of colors */
+    .b1{ background: linear-gradient(180deg,#ff8a8a,#ff4d4d); }
+    .b2{ background: linear-gradient(180deg,#ffd18a,#ffb24d); }
+    .b3{ background: linear-gradient(180deg,#ffd98a,#ffc84d); }
+    .b4{ background: linear-gradient(180deg,#8ad1ff,#4db2ff); }
+    .b5{ background: linear-gradient(180deg,#b98aff,#9b4dff); }
+    .b6{ background: linear-gradient(180deg,#8affc9,#4dffb3); }
+    .b7{ background: linear-gradient(180deg,#ff8ad9,#ff4dbf); }
+    .b8{ background: linear-gradient(180deg,#ffd38a,#ffb84d); }
+    .b9{ background: linear-gradient(180deg,#8ab8ff,#4d94ff); }
+
+    .balloon:active,
+    .balloon.pressed{ transform: translateY(6px) scale(.98); box-shadow: 0 6px 12px rgba(0,0,0,0.12); }
+
+    /* little knot and string */
+    .balloon::after{
+      content:"";
+      position:absolute;
+      bottom:-18px;
+      left:50%;
+      transform:translateX(-50%);
+      width:14px;height:14px;
+      background:rgba(0,0,0,0.06);
+      border-radius:2px;
+      filter: blur(.2px);
+      box-shadow: 0 8px 0 rgba(0,0,0,0.03);
+    }
+    .balloon::before{
+      content:"";
+      position:absolute;
+      bottom:-90px;
+      left:50%;
+      transform:translateX(-50%);
+      width:2px;height:80px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.02));
+      border-radius:2px;
+      z-index:-1;
+    }
+
+    /* Display area (right) */
+    .display {
+      background: var(--display-bg);
+      border-radius:14px;
+      padding:22px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      min-height:260px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:stretch;
+    }
+    .title{
+      font-size:18px;
+      font-weight:700;
+      color:#222;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+    }
+    .help{
+      font-size:13px;
+      color:#666;
+    }
+
+    .phrase-box{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      border-radius:10px;
+      background: linear-gradient(180deg,#fbfbff,#f7f7ff);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+
+    .arabic {
+      font-size:26px;
+      line-height:1.5;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-family: "Noto Naskh Arabic", "Scheherazade", "Amiri", serif;
+      text-align:center;
+      max-width:100%;
+      word-break:break-word;
+    }
+
+    .small {
+      font-size:14px;
+      color:#444;
+      text-align:center;
+      margin-top:6px;
+    }
+
+    /* responsive */
+    @media (max-width:900px){
+      .wrap{ grid-template-columns: 1fr; }
+      .balloons{ grid-template-columns: repeat(3,1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="balloons" role="group" aria-label="9 numbered balloons">
+      <!-- Each balloon has data-index and data-text (Arabic). -->
+      <div class="balloon b1" data-index="1" data-text="اللَّهُمْ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ" tabindex="0">1</div>
+      <div class="balloon b2" data-index="2" data-text="وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ" tabindex="0">2</div>
+      <div class="balloon b3" data-index="3" data-text="كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ" tabindex="0">3</div>
+
+      <div class="balloon b4" data-index="4" data-text="وَعَلَى آلِ إِبْرَاهِيمَ" tabindex="0">4</div>
+      <div class="balloon b5" data-index="5" data-text="وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ" tabindex="0">5</div>
+      <div class="balloon b6" data-index="6" data-text="وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ" tabindex="0">6</div>
+
+      <div class="balloon b7" data-index="7" data-text="كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ" tabindex="0">7</div>
+      <div class="balloon b8" data-index="8" data-text="وَعَلَى آلِ إِبْرَاهِيمَ" tabindex="0">8</div>
+      <div class="balloon b9" data-index="9" data-text="فِي الْعَالَمِينَ إِنَّكَ حَمِيدٌ مَجِيدٌ" tabindex="0">9</div>
+    </div>
+
+    <div class="display" aria-live="polite">
+      <div class="title">
+        <div class="help">നബിയുടെ മേലിലുള്ള സ്വലാത്ത്</div>
+      </div>
+
+      <div class="phrase-box">
+        <div id="phrase" class="arabic" dir="rtl" lang="ar">
+          1–9 ബലൂണുകളിൽ ഒന്ന് തിരഞ്ഞെടുക്കൂ 
+        </div>
+      </div>
+
+      <div class="small" id="info" aria-hidden="false">Selected: —</div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const balloons = Array.from(document.querySelectorAll('.balloon'));
+      const phraseEl = document.getElementById('phrase');
+      const infoEl = document.getElementById('info');
+
+      function showTextFrom(el) {
+        const text = el.getAttribute('data-text') || '';
+        const idx = el.getAttribute('data-index') || '';
+        // small animation: fade out -> replace -> fade in
+        phraseEl.style.opacity = 0;
+        setTimeout(()=> {
+          // set Arabic text and keep RTL
+          phraseEl.textContent = text || '';
+          infoEl.textContent = text ? ('Selected: ' + idx) : 'Selected: —';
+          phraseEl.style.opacity = 1;
+        }, 180);
+      }
+
+      // click & keyboard activation (Enter/Space)
+      balloons.forEach(b => {
+        b.addEventListener('click', (e) => {
+          makePressed(b);
+          showTextFrom(b);
+        });
+        b.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            makePressed(b);
+            showTextFrom(b);
+          }
+        });
+      });
+
+      // allow pressing number keys 1-9
+      window.addEventListener('keydown', (e) => {
+        // ignore if focus is in an input or textarea
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+        const k = e.key;
+        if (/^[1-9]$/.test(k)) {
+          const target = balloons.find(x => x.getAttribute('data-index') === k);
+          if (target) {
+            // small focus for accessibility
+            target.focus({preventScroll:true});
+            makePressed(target);
+            showTextFrom(target);
+          }
+        }
+      });
+
+      // visual pressed state (temporary)
+      function makePressed(el){
+        balloons.forEach(b=>b.classList.remove('pressed'));
+        el.classList.add('pressed');
+        setTimeout(()=>el.classList.remove('pressed'), 260);
+      }
+
+      // initialize fade style
+      phraseEl.style.transition = 'opacity 200ms ease';
+      phraseEl.style.opacity = 1;
+    })();
+  </script>
+</body>
+</html>
